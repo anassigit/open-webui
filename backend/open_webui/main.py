@@ -480,9 +480,12 @@ from open_webui.tasks import (
 
 from open_webui.utils.redis import get_sentinels_from_env
 
-
 from open_webui.constants import ERROR_MESSAGES
+from dotenv import load_dotenv
 
+from backend.open_webui.routers.maps_api import router as maps_router
+
+load_dotenv(dotenv_path="../.env")
 
 if SAFE_MODE:
     print("SAFE MODE ENABLED")
@@ -587,7 +590,6 @@ async def lifespan(app: FastAPI):
     if hasattr(app.state, "redis_task_command_listener"):
         app.state.redis_task_command_listener.cancel()
 
-
 app = FastAPI(
     title="Open WebUI",
     docs_url="/docs" if ENV == "dev" else None,
@@ -595,6 +597,8 @@ app = FastAPI(
     redoc_url=None,
     lifespan=lifespan,
 )
+
+app.include_router(maps_router, prefix="/api", tags=["maps"])
 
 oauth_manager = OAuthManager(app)
 app.state.oauth_manager = oauth_manager
