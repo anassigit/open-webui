@@ -1,0 +1,23 @@
+Masuk ke folder backend
+
+cd D:\CareerStuff\Project Latihan\Python\open-webui\backend
+
+
+Aktifkan virtual environment (kalau belum aktif)
+
+.\venv\Scripts\activate
+
+
+Jalankan server FastAPI
+
+uvicorn open_webui.main:app --reload --port 8000
+
+
+Kalau sukses, akan muncul log:
+
+INFO:     Uvicorn running on http://127.0.0.1:8000
+
+
+Tes endpoint Google Maps buatanmu
+Buka di browser / Postman:
+👉 http://127.0.0.1:8000/api/maps/ping
